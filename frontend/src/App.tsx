@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+const API_URL = import.meta.env.VITE_API_URL;
 import './App.css'
 
 interface Post {
@@ -12,7 +13,7 @@ function App() {
  
 
   useEffect(() => {
-    fetch('http://localhost:5000/api/profile')
+    fetch(`${API_URL}/api/profile`)
       .then(response => response.json())
       .then(json => setData(json));
   }, []);
